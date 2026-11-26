@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Identidade Play Brinquedos (extraída da logo) */
+  --color-brand-blue: #1d5fd6;
+  --color-brand-blue-dark: #1748a8;
+  --color-brand-blue-soft: #eaf2ff;
+  --color-brand-red: #dc1f2b;
+  --color-brand-red-soft: #fff0f1;
+  --color-brand-yellow: #ffc61a;
+  --color-brand-yellow-soft: #fff8e0;
+  --color-brand-green: #1f9d4c;
+  --color-brand-green-soft: #eaf8ef;
+  --color-ink: #16213a;
+  --color-muted: #5a6478;
+  --color-line: #e7ecf5;
+
+  --shadow-card: 0 1px 2px rgb(22 33 58 / 0.04), 0 10px 28px -12px rgb(29 95 214 / 0.18);
+  --shadow-card-hover: 0 2px 4px rgb(22 33 58 / 0.05), 0 18px 36px -14px rgb(29 95 214 / 0.28);
+  --shadow-float: 0 10px 30px -6px rgb(23 72 168 / 0.45), 0 4px 10px rgb(22 33 58 / 0.12);
+
+  --animate-pop: pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-screen-in: screen-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-sheet-in: sheet-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 200ms ease-out;
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.6);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: #fff;
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Rolagem do fundo bloqueada enquanto o carrinho/detalhes estão abertos */
+html.scroll-locked,
+html.scroll-locked body {
+  overflow: hidden;
+}
+
+/* Foco sempre visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+/* <dialog> nativo: removemos o estilo padrão do navegador.
+   Em @layer base para que as classes utilitárias (bg-white, largura etc.) prevaleçam. */
+@layer base {
+  dialog.app-dialog {
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: hidden;
+  }
+  dialog.app-dialog::backdrop {
+    background: rgb(15 23 42 / 0.5);
+  }
+  dialog.app-dialog-fullscreen::backdrop {
+    background: #fff;
+  }
+}
+
+/* Rolagem horizontal sem barra visível (filtros de categoria) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Campos de data/hora no iOS: altura e alinhamento consistentes */
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 3rem;
+}
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
